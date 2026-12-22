@@ -1,31 +1,20 @@
-import { Header } from "@/components/Header";
-import { HeroSection } from "@/components/HeroSection";
-import { ChallengeSection } from "@/components/ChallengeSection";
-import { ModulesSection } from "@/components/ModulesSection";
-import { TransformationSection } from "@/components/TransformationSection";
-import { SpecialistSection } from "@/components/SpecialistSection";
-import { DeliverablesSection } from "@/components/DeliverablesSection";
-import { TestimonialsSection } from "@/components/TestimonialsSection";
-import { OfferSection } from "@/components/OfferSection";
-import { FaqSection } from "@/components/FaqSection";
-import { Footer } from "@/components/Footer";
+import { MonogramIcon } from "@/components/SvgDefs";
+import { SITE_CONFIG } from "@/data/landing";
 
 export default function HomePage() {
   return (
-    <>
-      <Header />
-      <main id="topo">
-        <HeroSection />
-        <ChallengeSection />
-        <ModulesSection />
-        <TransformationSection />
-        <SpecialistSection />
-        <DeliverablesSection />
-        <TestimonialsSection />
-        <OfferSection />
-        <FaqSection />
-      </main>
-      <Footer />
-    </>
+    <main className="ib-bg-cream ib-section" id="topo">
+      <div className="ib-container" style={{ maxWidth: "720px", textAlign: "center" }}>
+        <MonogramIcon size={72} />
+        <h1 className="ib-section-title" style={{ marginTop: "1.25rem" }}>
+          {SITE_CONFIG.specialistName}
+        </h1>
+        <p className="ib-section-subtitle">
+          Marcos Monteiro é profissional de educação em sexualidade e orienta
+          famílias com acolhimento, clareza e respeito para fortalecer o diálogo
+          e proteger crianças e adolescentes.
+        </p>
+      </div>
+    </main>
   );
 }
