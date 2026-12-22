@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, DM_Sans, Montserrat } from "next/font/google";
-// @ts-expect-error Next.js handles global CSS imports.
 import "./globals.css";
 
 const montserrat = Montserrat({ subsets: ["latin"], weight: ["600", "700", "800"], style: ["normal", "italic"], variable: "--font-montserrat", display: "swap" });
