@@ -3,13 +3,52 @@
 import { FormEvent, useState } from "react";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { supabase } from "@/lib/supabase";
 
 export default function AulaGratisPage() {
   const [acessoLiberado, setAcessoLiberado] = useState(false);
+  const [enviando, setEnviando] = useState(false);
+  const [erro, setErro] = useState<string | null>(null);
 
-  function liberarAula(event: FormEvent<HTMLFormElement>) {
+  async function liberarAula(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setAcessoLiberado(true);
+    setErro(null);
+    setEnviando(true);
+
+    const formData = new FormData(event.currentTarget);
+    const nome = String(formData.get("nome") ?? "").trim();
+    const email = String(formData.get("email") ?? "").trim().toLowerCase();
+    const apenasDigitos = String(formData.get("whatsapp") ?? "").replace(/\D/g, "");
+    const whatsapp =
+      apenasDigitos.length === 10 || apenasDigitos.length === 11
+        ? `55${apenasDigitos}`
+        : apenasDigitos;
+    const params = new URLSearchParams(window.location.search);
+
+    try {
+      const { error } = await supabase.from("leads").insert({
+        nome,
+        whatsapp,
+        email,
+        origem: "aula-gratuita",
+        utm_source: params.get("utm_source"),
+        utm_medium: params.get("utm_medium"),
+        utm_campaign: params.get("utm_campaign"),
+        utm_content: params.get("utm_content"),
+        utm_term: params.get("utm_term"),
+      });
+
+      if (error && error.code !== "23505") {
+        setErro("Não foi possível liberar a aula agora. Confira seus dados e tente novamente.");
+        return;
+      }
+
+      setAcessoLiberado(true);
+    } catch {
+      setErro("Não foi possível liberar a aula agora. Confira seus dados e tente novamente.");
+    } finally {
+      setEnviando(false);
+    }
   }
 
   return (
@@ -60,8 +99,19 @@ export default function AulaGratisPage() {
                   required
                 />
 
-                <button className="ib-cta-gold ib-aula-submit" type="submit">
-                  Assistir aula gratuita
+                {erro && (
+                  <p className="ib-aula-error" role="alert">
+                    {erro}
+                  </p>
+                )}
+
+                <button
+                  className="ib-cta-gold ib-aula-submit"
+                  type="submit"
+                  disabled={enviando}
+                  aria-busy={enviando}
+                >
+                  {enviando ? "Liberando aula..." : "Assistir aula gratuita"}
                 </button>
               </form>
             </section>

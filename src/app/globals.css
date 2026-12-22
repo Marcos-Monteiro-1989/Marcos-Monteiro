@@ -11,6 +11,8 @@
 .ib-aula-form input::placeholder{color:#789087}
 .ib-aula-form input:focus{outline:none;border-color:var(--ib-gold-deep);box-shadow:0 0 0 3px rgba(217,155,0,.15)}
 .ib-aula-submit{width:100%;margin-top:1.15rem}
+.ib-aula-submit:disabled{cursor:not-allowed;opacity:.72}
+.ib-aula-error{margin:.65rem 0 0;color:#a12d2d;font-size:.9rem;text-align:center}
 .ib-aula-video{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:18px;background:var(--ib-teal-obsidian);box-shadow:var(--ib-shadow-deep);border:1px solid rgba(242,193,46,.42)}
 .ib-aula-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 @media(max-width:560px){.ib-aula-card,.ib-aula-video-section{border-radius:20px}.ib-aula-heading{text-align:left}.ib-aula-heading .ib-eyebrow{margin-bottom:.75rem}}
