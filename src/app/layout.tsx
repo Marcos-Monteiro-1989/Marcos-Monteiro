@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  
   title: "Infância Blindada — Marcos Monteiro | Educação em Sexualidade",
   description: "Proteja seus filhos de ataques sexuais e blinde a infância com diálogo seguro, acolhedor e sem tabus.",
   openGraph: {
