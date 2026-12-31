@@ -13,7 +13,7 @@ import { Footer } from "@/components/Footer";
 export default function EducacaoSexualPage() {
   return (
     <>
-      <Header />
+      <Header variant="course" />
       <main id="topo">
         <HeroSection />
         <ChallengeSection />
@@ -25,7 +25,7 @@ export default function EducacaoSexualPage() {
         <OfferSection />
         <FaqSection />
       </main>
-      <Footer />
+      <Footer variant="course" />
     </>
   );
 }

@@ -53,7 +53,7 @@ export default function AulaGratisPage() {
 
   return (
     <>
-      <Header />
+      <Header variant="free-class" />
       <main id="topo" className="ib-aula-page">
         <div className="ib-container ib-aula-container">
           {!acessoLiberado ? (
@@ -129,7 +129,7 @@ export default function AulaGratisPage() {
 
               <div className="ib-aula-video">
                 <iframe
-                  src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+                  src="https://www.youtube.com/embed/A3U0FrEw8Pc"
                   title="Aula gratuita"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   referrerPolicy="strict-origin-when-cross-origin"
@@ -140,7 +140,7 @@ export default function AulaGratisPage() {
           )}
         </div>
       </main>
-      <Footer />
+      <Footer variant="free-class" />
     </>
   );
 }
